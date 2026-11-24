@@ -118,3 +118,11 @@ The rules come from two kinds of product, named here only by kind. The web-app h
 ## Keep owner feedback in the phase currently in flight.
 
 - `2026-11-16`, owner: "Once you’ve reviewed everything and the phase is complete, I may look at the software and provide feedback … most of the time I’m not here, and that shouldn’t block coding agents." The plan records untried phases; release go names them.
+
+## Promote by SHA, and pin every runtime to it.
+
+- `2026-11-24`, a template repository: review rounds named both, and the first was reproduced: with the local production branch ahead, the documented fast-forward and push would have sent a commit nobody approved.
+
+## The optional enforced gate.
+
+- `2026-11-24`, a template repository: a public comment asked for a release gate the implementing agent cannot edit or bypass. A version required of every product went through five review rounds without converging: it specified a system nobody had built, and it contradicted procedures written for an agent that deploys. The owner kept it as optional guidance.

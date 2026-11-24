@@ -40,21 +40,19 @@ The owner answers **go** or **no-go**, **in the chat**. **Silence is not go**, a
 
 `<cleared>` is the commit the last clean review round reviewed, never the branch tip, which may hold work committed while the round ran (`independent-review` § Keep the subject still). Run § 1's dry run and this apply from a clean checkout at `<cleared>` (`git switch --detach <cleared>`), so `db push` sees only its migrations.
 
-**First, apply pending migrations after the go and read the ledger again.** If § 1's dry run named pending rows, apply `supabase-production` § Applying a migration with production as the named target. Load `PROD_DB_URL` from the production operator file into each command alone, and use the unlinked CLI. This is the first production write of the release.
+**One promotion at a time, by one operator, until § 4 is done:** a second session that finds one under way stops before any write. **Before the first write, production must still be the commit the review's range started from**, `<base>`, written in the go message: `test "$(git ls-remote origin refs/heads/<product>-prod | cut -f1)" = "<base>"`, its full SHA, and `git merge-base --is-ancestor <base> <cleared>`. If either fails, stop before any migration: another release shipped meanwhile, so this one needs its own round on the new base. (At the first release there is no `<base>`: the branch must not exist.)
 
-Then promote:
+**Then apply pending migrations after the go and read the ledger again.** If § 1's dry run named pending rows, apply `supabase-production` § Applying a migration with production as the named target. Load `PROD_DB_URL` from the production operator file into each command alone, and use the unlinked CLI. This is the first production write of the release.
 
-```sh
-git switch <product>-prod && git merge --ff-only <cleared> && git push --no-follow-tags origin <product>-prod
-```
-
-Or, when something is running from the working tree and must not see it change:
+Then promote the approved commit by its SHA, never by a branch name:
 
 ```sh
-git merge-base --is-ancestor origin/<product>-prod <cleared> && git push --no-follow-tags origin <cleared>:<product>-prod && git branch -f <product>-prod <cleared>
+test "$(git ls-remote origin refs/heads/<product>-prod | cut -f1)" = "<base>" && git merge-base --is-ancestor <base> <cleared> && git push --no-follow-tags origin <cleared>:refs/heads/<product>-prod
+test "$(git ls-remote origin refs/heads/<product>-prod | cut -f1)" = "$(git rev-parse <cleared>)" && echo "promoted <cleared>"
 ```
 
-- **`--ff-only` refuses a diverged branch — fix it, never force.**
+- **Never `git merge --ff-only <cleared>` and then push the branch.** When the local branch is already ahead, the merge answers "Already up to date" and the push sends the later commit. (`2026-11-24`, reproduced in a throwaway repository after a review round named it.)
+- **The ancestor check refuses a diverged branch — fix it, never force.**
 - The production branch is the one connected to the host; on Netlify its build command is the plain build, set in the repository's build file (`netlify.md`).
 - **Whether this push also applies migrations is a setting** (`SKILL.md § Migrations`): with the provider's git integration deploying on push, the build and the migration run start at once with nothing ordering them; without it, nothing reaches the database. Applying by CLI after the go and before the push (§ 3) makes the push find nothing pending in both cases. A migration that drops and recreates something the old code calls breaks that code between the apply and the build finishing — name that window in the go/no-go once the product has users.
 - **A failed build never goes live** — Netlify keeps serving the previous deploy. That is why § 4 starts by proving which build is serving.
@@ -67,7 +65,7 @@ In this order. The principles are in `SKILL.md § Verify`; this is the procedure
 2. **Code and schema agree.** The ledger check in § 1 was taken *before* the promotion, so it cannot prove the deployed code met the deployed schema. The proof is one read that reaches the database through an unguessable id that cannot exist: a public route answering **404** with the product's own not-found went to Postgres and back. Anything else has not proved it: record the probe as failed, with its status and the error code in its body, and find the cause before any production write. A change to the function or the route that follows goes through the normal path (a reviewed commit, a new migration, the owner's go), never as part of this check. What the common codes can and cannot mean: `supabase-production`, `gotchas.md`. Name that route in the coverage map, and check every entry point that reads through the same function. One request, no account, no write. (The product's own not-found is its own code and message in what the route returns, `PT404` on Supabase; check that the route passes them through — `supabase-production`, `gotchas.md`.)
 3. **Every runtime the push does not build is current.** Keep a table in the architecture doc — each runtime, what it bundles from the shared code, how it is deployed, and how to read whether it is behind — and walk it after every push and every promotion (`SKILL.md § Verify`):
    - **A local scheduled job runs the released copy.** Where applicable, read the scheduler's configured command and verify that it points at the released copy for this promotion.
-   - **Move the operator checkout to the release tip first** (`git fetch origin && git checkout --detach origin/<product>-prod`). A promotion does not move it and `git pull` does not move a detached one; the deploy and status commands refuse a tree that is not the tip or has local changes.
+   - **Move the operator checkout to the release tip first** (`git fetch origin && test "$(git ls-remote origin refs/heads/<branch> | cut -f1)" = "$(git rev-parse <cleared>)" && git checkout --detach <cleared>`; it asks the remote, because a tracking ref can be stale). `<branch>` is the one this push moved, `<product>-prod` at a promotion and the product branch at a development push, with that environment's operator checkout; `<cleared>` is the commit it moved to. **Run that check again before each runtime's deploy; if the branch has moved, stop**: deploying its tip would ship a later push's commit under this one's approval. A promotion does not move it and `git pull` does not move a detached one; the deploy and status commands refuse a tree that is not the tip or has local changes.
    - **Read each runtime's build identity** against the build this tree makes (a bundle hash, a release id the runtime reports). Where a runtime reports none, list the inputs of its bundle that changed since the commit it was last deployed from — a bundler's metafile against the diff. Write its output outside the checkout, or the tree has local changes and the deploy that follows refuses it. Compare repository paths: a bundler names its inputs relative to where it ran, and git relative to the repository root, so a raw comparison from a subfolder matches nothing and reads as current. When nothing matches at all, treat the runtime as behind. A dependency moves the bundle without changing a tracked input, so a changed lockfile counts as behind too. The check exits non-zero when behind, so its exit code is the evidence. For example, with esbuild (tried `2026-10-25` from the root and from a subfolder):
 
      ```sh

@@ -29,7 +29,7 @@ You ──talk to──▶ Claude Code, the main session (coordinates, keeps eve
 ```
 
 1. **The rules: `AGENTS.md`.** Every session reads it first. Section 1 is how any app gets built here: everything belongs to a workspace, permissions are checked by server code, a bug fix comes with a test that fails before it, an independent review clears every push that deploys, nothing irreversible happens without your go. Its § 1.8 table names, for each moment (planning, fixing a bug, pushing, releasing), the rule that applies and the skill to open. Section 2 describes your product; it stays empty until you say what to build.
-2. **The roles: `.claude/agents/`.** Six subagents. The main session hands each task to the matching role without you naming it, reads what comes back and tells you who did the work. The roles that judge edit nothing, so the one who builds is never the one who checks.
+2. **The roles: `.claude/agents/`.** Six subagents. The main session hands each task to the matching role without you naming it, reads what comes back and tells you who did the work. The roles that judge are told to edit nothing, so the one who builds is never the one who checks. That separation is an instruction, not a lock: Reviewer and Security have a shell, and everything runs in the same folder under your login. See [The review is a rule, not a lock](#the-review-is-a-rule-not-a-lock).
 3. **The methods: `plugins/`.** Skills are not agents: each is a packaged method (instructions, checklists, scripts) that an agent opens when a task needs it, the way a person opens a playbook. They change *how* the work is done, not *who* does it.
 
 ### From idea to production
@@ -47,6 +47,10 @@ The `app-lifecycle` skill sets the path. Each stage has a done-when, and the age
 | Go live | Production, the custom domain, a review of the whole product | You give the go |
 | Every release after | Checklist, review, audits, promotion, checks after | Reviewer clears, you give the go |
 
+### The review is a rule, not a lock
+
+Agents follow the review because the instructions say so. Nothing here stops an agent with your login from pushing without it. If you want a veto the builder can't bypass, that is a gate you build outside its reach, with its own identity and credentials. [`enforced-gate.md`](plugins/ai-shipping/skills/release-gate/references/enforced-gate.md) lists what such a gate has to meet and how to try to break it. **It is optional guidance: the template doesn't include the gate, and nobody has run one from it yet.**
+
 ### What you decide, what the agent decides
 
 - **Yours:** what the product does and for whom, the design direction, the legal text, anything that costs money, and the go before production, publishing or deleting anything public.
@@ -59,9 +63,9 @@ The `app-lifecycle` skill sets the path. Each stage has a done-when, and the age
 | **PM** | Researches an idea, segments, competitors, value proposition; proposes what to build and the decision you must make | nothing |
 | **Architect** | Turns agreed scope into a plan: stages, data model, permissions, integrations, risks and estimates | the architecture doc and plan, when asked |
 | **Designer** | The design kit, screens and artboards; checks phone and desktop widths and both themes | `design/` and screen styles and markup |
-| **Security** | Reads the code against the threat model and reports concrete attacks | nothing |
+| **Security** | Reads the code against the threat model and reports concrete attacks | nothing, by instruction |
 | **QA** | Decides what to test, writes tests, proves fixes with failing-first tests, runs the gate | tests and test docs |
-| **Reviewer** | Independent review of a diff before a push or release, until a round is clean | nothing |
+| **Reviewer** | Independent review of a diff before a push or release, until a round is clean | nothing, by instruction |
 
 You don't have to name a role; ask in plain words:
 
@@ -153,7 +157,8 @@ Keep Section 1's mechanics. Fill in its owner's choices (§ 1.6: which model bui
 | [`.claude/agents/`](.claude/agents/) | The six subagents |
 | [`.claude/settings.json`](.claude/settings.json) | Declares this repository as a plugin catalog (`fde`) and enables the six skill packs |
 | [`plugins/`](plugins/) + [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The six skill packs and the catalog that installs them |
-| [`budgets.json`](budgets.json) + [`scripts/check_budgets.py`](scripts/check_budgets.py) | A word budget for `AGENTS.md` (3,800 words), so the entry file stays short enough to be read in full every session |
+| [`docs/`](docs/) | Depth `AGENTS.md` points to: closing a stage or phase, keeping `AGENTS.md` itself, publishing this template |
+| [`budgets.json`](budgets.json) + [`scripts/check_budgets.py`](scripts/check_budgets.py) | A word budget for `AGENTS.md` (3,800 words) and the docs it points to, so each stays short enough to be read in full |
 
 ## License
 
