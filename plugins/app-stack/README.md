@@ -5,8 +5,8 @@ Next.js (App Router) + Supabase + Clerk + Netlify, from an idea to a product in 
 ## Install
 
 ```bash
-claude plugin marketplace add phuryn/product-engineering
-claude plugin install app-stack@product-engineering
+claude plugin marketplace add sebastianbasadre/fde
+claude plugin install app-stack@fde
 ```
 
 Codex, Cursor and other agents: see the collection's root `README.md`.
