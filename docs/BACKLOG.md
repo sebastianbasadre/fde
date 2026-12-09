@@ -1,5 +1,7 @@
 # Backlog
 
+**A product made from this template keeps every row about the skills in `plugins/`**: each is an open defect in a copy the product carries, and its trigger fires in the product. It drops this paragraph, the waiver and the row about `docs/RELEASE.md`, which concern publishing the template.
+
 Every deferral has a reason and a trigger that reopens it. Review rounds are numbered in one sequence for this repository; a round's findings are added here when its series closes. The severity is the coordinator's after checking the files; the reviewer's is in brackets where it differs.
 
 **Waiver, `2026-11-24`, owner: "sí, publícalo con la excepción".** Commit `8e16f08` was published to GitHub although round 010 (Codex, `gpt-6.2-sol` at `high`) said hold. Rounds 001 to 010 were never clean. The owner saw the open findings of round 010 with both severities.

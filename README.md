@@ -157,7 +157,7 @@ Keep Section 1's mechanics. Fill in its owner's choices (§ 1.6: which model bui
 | [`.claude/agents/`](.claude/agents/) | The six subagents |
 | [`.claude/settings.json`](.claude/settings.json) | Declares this repository as a plugin catalog (`fde`) and enables the six skill packs |
 | [`plugins/`](plugins/) + [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The six skill packs and the catalog that installs them |
-| [`docs/`](docs/) | Depth `AGENTS.md` points to: closing a stage or phase, keeping `AGENTS.md` itself, publishing this template |
+| [`docs/`](docs/) | Depth `AGENTS.md` points to: closing a stage or phase, keeping `AGENTS.md` itself, publishing this template, and this template's backlog |
 | [`budgets.json`](budgets.json) + [`scripts/check_budgets.py`](scripts/check_budgets.py) | A word budget for `AGENTS.md` (3,800 words) and the docs it points to, so each stays short enough to be read in full |
 
 ## License
