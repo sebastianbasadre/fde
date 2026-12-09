@@ -1,6 +1,6 @@
 # Backlog
 
-**A product made from this template keeps every row about the skills in `plugins/`**: each is an open defect in a copy the product carries, and its trigger fires in the product. It drops this paragraph, the waiver and the row about `docs/RELEASE.md`, which concern publishing the template.
+**A product made from this template keeps every row and section about the skills in `plugins/`**, `The gate as a requirement` included: each is an open defect in a copy the product carries, and its trigger fires in the product. It drops this note, the waiver and the row about `docs/RELEASE.md`, which concern publishing the template, and moves what it keeps under one heading, `Inherited from the template`, in place of the three below, with each row's round written as `template 010` (the round-010 rows included) and its "why it waits" rewritten for the product; the product numbers its own rounds from 001.
 
 Every deferral has a reason and a trigger that reopens it. Review rounds are numbered in one sequence for this repository; a round's findings are added here when its series closes. The severity is the coordinator's after checking the files; the reviewer's is in brackets where it differs.
 

@@ -146,7 +146,7 @@ The default stack it proposes is Next.js, Supabase, Clerk, Netlify, and Vitest w
 
 ## Adapting it
 
-Keep Section 1's mechanics. Fill in its owner's choices (§ 1.6: which model builds and which reviews, what needs your go, your design taste), the installed packs and the repository environment for your own setup. Replace Section 2 entirely. The skills in `plugins/` are yours to edit; they change only when you change them.
+Keep Section 1's mechanics. Fill in its owner's choices (§ 1.6: which model builds and which reviews, what needs your go, your design taste), the installed packs and the repository environment for your own setup. Replace Section 2 entirely. The skills in `plugins/` are yours to edit; they change only when you change them. Keep `docs/BACKLOG.md`'s rows about them, as its first note says, and replace `docs/RELEASE.md` with your own.
 
 ## What's here
 
@@ -157,7 +157,7 @@ Keep Section 1's mechanics. Fill in its owner's choices (§ 1.6: which model bui
 | [`.claude/agents/`](.claude/agents/) | The six subagents |
 | [`.claude/settings.json`](.claude/settings.json) | Declares this repository as a plugin catalog (`fde`) and enables the six skill packs |
 | [`plugins/`](plugins/) + [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The six skill packs and the catalog that installs them |
-| [`docs/`](docs/) | Depth `AGENTS.md` points to: closing a stage or phase, keeping `AGENTS.md` itself, publishing this template, and this template's backlog |
+| [`docs/`](docs/) | Depth `AGENTS.md` points to: closing a stage or phase, keeping `AGENTS.md` itself, publishing this template, and the backlog of open defects in the skills |
 | [`budgets.json`](budgets.json) + [`scripts/check_budgets.py`](scripts/check_budgets.py) | A word budget for `AGENTS.md` (3,800 words) and the docs it points to, so each stays short enough to be read in full |
 
 ## License
